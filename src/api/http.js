@@ -1,8 +1,9 @@
 import { useAuthStore } from '@/stores/auth';
 import axios from 'axios';
+console.log(import.meta.env.VITE_BASE_URL);
 
 const api = axios.create({
-    baseURL : 'https://blogs.tt.linkpc.net/api/v1'
+    baseURL : import.meta.env.VITE_BASE_URL
 })
 
 api.interceptors.request.use(config => {
